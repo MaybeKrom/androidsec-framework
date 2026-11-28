@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>androsec — KSU graduation poster</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <!--
+    Names live here and in poster/poster_config.json.
+    Leave supervisor as "" to omit it. co_authors is a list.
+    Rebuild with: python poster/build_poster.py
+    The JSON file wins when the PDF is rebuilt. This block updates the
+    on-screen preview as soon as you reload the HTML.
+  -->
+  <script type="application/json" id="poster-config">
+{
+  "college": "College of Computer and Information Sciences",
+  "university": "King Saud University (KSU)",
+  "author": "Abdulkarim Alshehri (MaybeKrom)",
+  "supervisor": "",
+  "co_authors": [],
+  "github_url": "https://github.com/MaybeKrom/androidsec-framework",
+  "qr_label": "Scan for GitHub Repository & Live Walkthrough"
+}
+  </script>
+
+  <article class="sheet">
+    <header class="banner">
+      <div class="brand-row">
+        <img class="logo" src="assets/androsec-logo.png" alt="androsec"/>
+        <div class="frame is-missing ksu" id="ksu-slot">
+          <img src="assets/ksu_logo.png" alt="King Saud University"/>
+          <div class="ksu-badge"><strong>KSU</strong><span>CCIS</span></div>
+        </div>
+      </div>
+      <h1>androsec: Automated<br/>Android VAPT &amp; Evidence-Gated<br/>AI Exploitation Framework</h1>
+      <p class="subtitle">End-to-End Static/Dynamic Security Assessment, OWASP MASVS Mapping &amp; MSS-Style Reporting</p>
+      <p class="meta" id="meta-line">College of Computer and Information Sciences — King Saud University (KSU) | Author: Abdulkarim Alshehri (MaybeKrom)</p>
+    </header>
+
+    <div class="body">
+      <section class="kpis" aria-label="Key results">
+        <article class="kpi">
+          <p class="hero">28</p>
+          <h3>Modular Analyzers</h3>
+          <p>Static, MSS &amp; dynamic. Registered in main.py.</p>
+        </article>
+        <article class="kpi">
+          <p class="hero">100%</p>
+          <h3>OWASP MASVS Mapped</h3>
+          <p>150 of 150 catalogued rules. Exploit PDFs add a severity-mapped CVSS estimate, not a full vector.</p>
+        </article>
+        <article class="kpi word">
+          <p class="hero">Zero-Hallucination</p>
+          <h3>Evidence-Gated AI PoCs</h3>
+          <p>Python gate. CONFIRMED only with live stdout from this run.</p>
+        </article>
+        <article class="kpi word">
+          <p class="hero">Privacy-First</p>
+          <h3>Local &amp; Ephemeral BYOK</h3>
+          <p>The APK stays on the machine. The API key is not stored.</p>
+        </article>
+      </section>
+
+      <div class="cols">
+        <div class="col">
+          <section class="card">
+            <h2><span class="num">01</span>Problem</h2>
+            <p>Lab assessment still splits a static review, a device, and a write-up. An AI draft can describe a proof the run never captured. androsec keeps the APK local and ties every exploit claim to stdout from that run.</p>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">02</span>Objectives</h2>
+            <ol class="obj">
+              <li>Assess an authorized APK with static, MSS-style, and dynamic analyzers in one scan.</li>
+              <li>Map every catalogued rule to OWASP MASVS v2 and rank findings for the report.</li>
+              <li>Let an AI plan a PoC, then mark it CONFIRMED only when the Python gate sees live evidence.</li>
+            </ol>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">03</span>Analyzer suite</h2>
+            <p class="note">28 tools. 21 static and 7 dynamic. Cards do not double-count.</p>
+            <div class="suite">
+              <article class="mini">
+                <div class="mini-head"><h3>Core static</h3><span class="count">9</span></div>
+                <p class="ids">apk_info · manifest · permission · component · attack_surface · secret_detector · static_code · storage · network</p>
+              </article>
+              <article class="mini mss">
+                <div class="mini-head"><h3>MSS extra/</h3><span class="count">12</span></div>
+                <p class="ids">webview · api_extractor · deeplink_fuzzer · cloud_checker · sql_injection · crypto_key · ssl_pinning · intent_abuse · native_security · sbom · lab_mapper · finding_correlator</p>
+              </article>
+              <article class="mini dyn">
+                <div class="mini-head"><h3>Dynamic</h3><span class="count">7</span></div>
+                <p class="ids">adb_inspector · runtime · frida · log · backup_extractor · uiautomator · mitmproxy</p>
+                <p class="note">backup_extractor, uiautomator, and mitmproxy live in extra/.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card">
+            <h2><span class="num">04</span>Architecture</h2>
+            <svg class="flow" viewBox="0 0 1000 620" role="img" aria-label="Five-stage pipeline from APK input to the scans bundle">
+              <g font-family="Inter, sans-serif">
+                <rect x="0" y="0" width="1000" height="104" rx="16" fill="#0B1121"/>
+                <circle cx="56" cy="52" r="26" fill="#334155"/>
+                <text x="56" y="62" text-anchor="middle" fill="#FFFFFF" font-size="30" font-weight="700">1</text>
+                <text x="100" y="44" fill="#FFFFFF" font-size="34" font-weight="700">Input</text>
+                <text x="100" y="78" fill="#E2E8F0" font-size="26">APK on disk, plus an optional ADB device</text>
+
+                <polygon points="488,112 512,112 500,126" fill="#64748B"/>
+
+                <rect x="0" y="132" width="1000" height="104" rx="16" fill="#0F766E"/>
+                <circle cx="56" cy="184" r="26" fill="#115E59"/>
+                <text x="56" y="194" text-anchor="middle" fill="#FFFFFF" font-size="30" font-weight="700">2</text>
+                <text x="100" y="176" fill="#FFFFFF" font-size="34" font-weight="700">Analyzers</text>
+                <text x="100" y="210" fill="#ECFDF5" font-size="26">9 core static, 12 MSS extra, 7 dynamic</text>
+
+                <polygon points="488,244 512,244 500,258" fill="#64748B"/>
+
+                <rect x="0" y="264" width="1000" height="104" rx="16" fill="#0369A1"/>
+                <circle cx="56" cy="316" r="26" fill="#115E59"/>
+                <text x="56" y="326" text-anchor="middle" fill="#FFFFFF" font-size="30" font-weight="700">3</text>
+                <text x="100" y="308" fill="#FFFFFF" font-size="34" font-weight="700">Risk / MASVS</text>
+                <text x="100" y="342" fill="#E0F2FE" font-size="26">Rules, OWASP map, consolidate, then score</text>
+
+                <polygon points="488,376 512,376 500,390" fill="#64748B"/>
+
+                <rect x="0" y="396" width="1000" height="104" rx="16" fill="#047857"/>
+                <circle cx="56" cy="448" r="26" fill="#115E59"/>
+                <text x="56" y="458" text-anchor="middle" fill="#FFFFFF" font-size="30" font-weight="700">4</text>
+                <text x="100" y="440" fill="#FFFFFF" font-size="34" font-weight="700">Evidence-gated AI</text>
+                <text x="100" y="474" fill="#ECFDF5" font-size="26">BYOK plan, ADB or Frida, Python gate</text>
+
+                <polygon points="488,508 512,508 500,522" fill="#64748B"/>
+
+                <rect x="0" y="528" width="1000" height="92" rx="16" fill="#1E293B"/>
+                <circle cx="56" cy="574" r="26" fill="#334155"/>
+                <text x="56" y="584" text-anchor="middle" fill="#FFFFFF" font-size="30" font-weight="700">5</text>
+                <text x="100" y="566" fill="#FFFFFF" font-size="34" font-weight="700">scans/ bundle</text>
+                <text x="100" y="598" fill="#E2E8F0" font-size="26">index.json, reports, evidence, exploit PDF</text>
+              </g>
+            </svg>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">05</span>Evidence gate</h2>
+            <p>The Exploit form takes a bring-your-own key. The key rides only on that request’s Authorization header. It is not written to the report, the prompt, git, or server logs.</p>
+            <p>The APK binary never leaves the machine. The model sees the finding JSON, package metadata, device model and serial, and stdout from earlier steps.</p>
+            <p>Lab notes for DIVA, InsecureBankv2, AndroGoat, and the other training apps are hints. They do not confirm a finding by themselves.</p>
+            <div class="badges">
+              <span class="badge confirmed">CONFIRMED</span>
+              <span class="badge partial">PARTIAL</span>
+              <span class="badge unconfirmed">UNCONFIRMED</span>
+              <span class="badge plain">strong</span>
+              <span class="badge plain">weak</span>
+              <span class="badge plain">needs_manual_verification</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">06</span>Interface</h2>
+            <div class="shots">
+              <figure class="shot">
+                <div class="frame is-missing" id="shot-webui">
+                  <img src="assets/webui_screenshot.png" alt="Web assessment interface"/>
+                  <div class="ph"><span>poster/assets/webui_screenshot.png</span></div>
+                </div>
+                <figcaption>Web UI — local Flask assessment, from the APK library to the PDF.</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="frame is-missing" id="shot-exploit">
+                  <img src="assets/exploit_pdf_showcase.png" alt="Exploitation PDF showcase"/>
+                  <div class="ph"><span>poster/assets/exploit_pdf_showcase.png</span></div>
+                </div>
+                <figcaption>Exploit PDF — one finding, severity, CVSS estimate, captured evidence.</figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card">
+            <h2><span class="num">07</span>Lab targets</h2>
+            <ul class="labs">
+              <li><b>DIVA</b><span class="tag">APK · 13</span></li>
+              <li><b>InsecureBankv2</b><span class="tag">APK · 9</span></li>
+              <li><b>UnCrackable 1–3</b><span class="tag">APK · 3</span></li>
+              <li><b>AndroGoat</b><span class="tag">profile · 10</span></li>
+              <li><b>OVAA</b><span class="tag">profile · 10</span></li>
+              <li><b>Damn Vulnerable Bank</b><span class="tag">profile · 4</span></li>
+            </ul>
+            <p class="note">Challenge counts from lab_mapper, not scan findings. DIVA, InsecureBankv2, and UnCrackable APKs are in the repo.</p>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">08</span>MASVS coverage</h2>
+            <svg class="chart" viewBox="0 0 600 176" role="img" aria-label="Catalogued rules per OWASP MASVS group. Not measured scan counts.">
+              <g font-family="Inter, sans-serif" font-size="30" fill="#0F172A">
+                <text x="0" y="32">STORAGE</text>
+                <rect x="128" y="10" width="68" height="24" rx="4" fill="#E2E8F0"/>
+                <rect x="128" y="10" width="53" height="24" rx="4" fill="#0D9488"/>
+                <text x="258" y="32" text-anchor="end">39</text>
+
+                <text x="0" y="76">CRYPTO</text>
+                <rect x="128" y="54" width="68" height="24" rx="4" fill="#E2E8F0"/>
+                <rect x="128" y="54" width="15" height="24" rx="4" fill="#0D9488"/>
+                <text x="258" y="76" text-anchor="end">11</text>
+
+                <text x="0" y="120">AUTH</text>
+                <rect x="128" y="98" width="68" height="24" rx="4" fill="#E2E8F0"/>
+                <rect x="128" y="98" width="4" height="24" rx="2" fill="#0D9488"/>
+                <text x="258" y="120" text-anchor="end">1</text>
+
+                <text x="0" y="164">NETWORK</text>
+                <rect x="128" y="142" width="68" height="24" rx="4" fill="#E2E8F0"/>
+                <rect x="128" y="142" width="38" height="24" rx="4" fill="#0F766E"/>
+                <text x="258" y="164" text-anchor="end">28</text>
+
+                <text x="300" y="32">PLATFORM</text>
+                <rect x="500" y="10" width="68" height="24" rx="4" fill="#E2E8F0"/>
+                <rect x="500" y="10" width="68" height="24" rx="4" fill="#0F766E"/>
+                <text x="592" y="32" text-anchor="end">50</text>
+
+                <text x="300" y="76">CODE</text>
+                <rect x="500" y="54" width="68" height="24" rx="4" fill="#E2E8F0"/>
+                <rect x="500" y="54" width="12" height="24" rx="4" fill="#0D9488"/>
+                <text x="592" y="76" text-anchor="end">9</text>
+
+                <text x="300" y="120">RESILIENCE</text>
+                <rect x="500" y="98" width="68" height="24" rx="4" fill="#E2E8F0"/>
+                <rect x="500" y="98" width="16" height="24" rx="4" fill="#0D9488"/>
+                <text x="592" y="120" text-anchor="end">12</text>
+
+                <text x="300" y="164">PRIVACY</text>
+                <rect x="500" y="142" width="68" height="24" rx="4" fill="#E2E8F0"/>
+                <text x="592" y="164" text-anchor="end">0</text>
+              </g>
+            </svg>
+            <p class="note">Catalog architecture: rules per MASVS v2 group (150). Not scan counts. No scans/ benchmark results are in the repo.</p>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">09</span>scans/ bundle</h2>
+            <p class="mono">scans/scan_YYYYMMDD_HHMMSS_&lt;App&gt;/<br/>index.json<br/>assessment_report.html · .json · .pdf<br/>evidence/<br/>exploitation_report_*.pdf</p>
+            <div class="badges">
+              <span class="badge critical">Critical</span>
+              <span class="badge high">High</span>
+              <span class="badge confirmed">Confirmed</span>
+            </div>
+            <p class="note">Order is Critical, High, Medium, Low, Info. A security_report_* copy keeps the web UI links.</p>
+          </section>
+
+          <section class="card">
+            <h2><span class="num">10</span>Stack &amp; next</h2>
+            <div class="qr-row">
+              <img src="assets/github_qr.svg" alt="QR code linking to the androsec GitHub repository"/>
+              <ul class="stack">
+                <li>Python 3.10+, Androguard, Flask, ADB, Frida, mitmproxy, WeasyPrint.</li>
+                <li>Next: full CVSS vectors. Covers use a severity estimate today.</li>
+                <li>Next: MASVS-PRIVACY rules. The catalog has none.</li>
+              </ul>
+            </div>
+            <p class="qr-label" id="qr-label">Scan for GitHub Repository &amp; Live Walkthrough</p>
+            <p class="qr-url" id="qr-url">https://github.com/MaybeKrom/androidsec-framework</p>
+          </section>
+        </div>
+      </div>
+      <p class="footer">Authorized academic and lab testing only · androsec · College of Computer and Information Sciences, King Saud University</p>
+    </div>
+  </article>
+
+  <script>
+    (function () {
+      var node = document.getElementById("poster-config");
+      if (!node) return;
+      var cfg;
+      try { cfg = JSON.parse(node.textContent); } catch (e) { return; }
+      var parts = [cfg.college + " — " + cfg.university, "Author: " + cfg.author];
+      if (cfg.supervisor) parts.push("Supervisor: " + cfg.supervisor);
+      if (cfg.co_authors && cfg.co_authors.length) parts.push("Co-authors: " + cfg.co_authors.join(", "));
+      var meta = document.getElementById("meta-line");
+      if (meta) meta.textContent = parts.join(" | ");
+      var label = document.getElementById("qr-label");
+      if (label && cfg.qr_label) label.textContent = cfg.qr_label;
+      var url = document.getElementById("qr-url");
+      if (url && cfg.github_url) url.textContent = cfg.github_url;
+
+      document.querySelectorAll(".frame img").forEach(function (img) {
+        var frame = img.closest(".frame");
+        function show() { frame.classList.remove("is-missing"); }
+        function hide() {
+          if (frame.id === "ksu-slot" && img.getAttribute("src").indexOf(".svg") === -1 && !img.dataset.triedSvg) {
+            img.dataset.triedSvg = "1";
+            img.src = "assets/ksu_logo.svg";
+            return;
+          }
+          frame.classList.add("is-missing");
+        }
+        if (img.complete && img.naturalWidth > 0) show();
+        else if (img.complete) hide();
+        img.addEventListener("load", show);
+        img.addEventListener("error", hide);
+      });
+    })();
+  </script>
+</body>
+</html>

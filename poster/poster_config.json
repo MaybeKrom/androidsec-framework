@@ -1,0 +1,10 @@
+{
+  "_help": "Edit author, supervisor, and co_authors, then run: python poster/build_poster.py. Leave supervisor as an empty string to omit that line. co_authors is a list of names. The same fields are duplicated at the top of poster/index.html for a quick browser edit; the JSON file wins when the PDF is rebuilt.",
+  "college": "College of Computer and Information Sciences",
+  "university": "King Saud University (KSU)",
+  "author": "Abdulkarim Alshehri (MaybeKrom)",
+  "supervisor": "",
+  "co_authors": [],
+  "github_url": "https://github.com/MaybeKrom/androidsec-framework",
+  "qr_label": "Scan for GitHub Repository & Live Walkthrough"
+}
